@@ -1,0 +1,140 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Dub Sirene</title><meta http-equiv="Content-Security-Policy" content="default-src 'self' app: blob: data:; script-src 'self' app:; style-src 'self' app: 'unsafe-inline'; img-src 'self' app: data: blob:; media-src 'self' app: blob: data:"><link rel="stylesheet" href="/plugin/assets/css/dub-sirene.css"><link rel="stylesheet" href="/app.css"></head><body><div class="dub-sirene rs-no-fit has-tape" id="dub-sirene-1" style="--ds-max:2000px;--ds-img:url('/plugin/assets/img/v121/dub-sirene.webp');--ds-timg:url('/plugin/assets/img/v121/tape-echo.webp')" data-ds="{&quot;bpm&quot;:75,&quot;wave&quot;:&quot;triangle&quot;,&quot;limiter&quot;:true,&quot;keys&quot;:true,&quot;tape&quot;:true,&quot;lame&quot;:&quot;/plugin/assets/js/vendor/lame.min.js&quot;,&quot;record&quot;:true,&quot;start&quot;:{&quot;speed&quot;:0.45,&quot;hold&quot;:false,&quot;heads&quot;:[true,false,true],&quot;power&quot;:true},&quot;tapeType&quot;:&quot;classic&quot;,&quot;midi&quot;:null,&quot;preview&quot;:false,&quot;knobs&quot;:{&quot;in_input&quot;:{&quot;def&quot;:0.71,&quot;steps&quot;:0},&quot;in_dwell&quot;:{&quot;def&quot;:0.6,&quot;steps&quot;:0},&quot;in_tone&quot;:{&quot;def&quot;:0.5,&quot;steps&quot;:0},&quot;in_mix&quot;:{&quot;def&quot;:0.35,&quot;steps&quot;:0},&quot;pitch&quot;:{&quot;def&quot;:0.5,&quot;steps&quot;:25},&quot;depth&quot;:{&quot;def&quot;:0.55,&quot;steps&quot;:0},&quot;filter&quot;:{&quot;def&quot;:0.55,&quot;steps&quot;:0},&quot;volume&quot;:{&quot;def&quot;:0.7,&quot;steps&quot;:0},&quot;t_input&quot;:{&quot;def&quot;:0.55,&quot;steps&quot;:0},&quot;t_time&quot;:{&quot;def&quot;:0.8368,&quot;steps&quot;:0},&quot;t_fb&quot;:{&quot;def&quot;:0.45,&quot;steps&quot;:0},&quot;t_bass&quot;:{&quot;def&quot;:0.5,&quot;steps&quot;:0},&quot;t_mid&quot;:{&quot;def&quot;:0.5,&quot;steps&quot;:0},&quot;t_treble&quot;:{&quot;def&quot;:0.5,&quot;steps&quot;:0},&quot;t_level&quot;:{&quot;def&quot;:0.5,&quot;steps&quot;:0},&quot;x_in&quot;:{&quot;def&quot;:0.5,&quot;steps&quot;:0},&quot;x_out&quot;:{&quot;def&quot;:0.8,&quot;steps&quot;:0}},&quot;i18n&quot;:{&quot;noAudio&quot;:&quot;Dein Browser unterstützt kein Web Audio.&quot;,&quot;full&quot;:&quot;Vollbild&quot;,&quot;learn&quot;:&quot;MIDI LEARN: Regler anklicken, dann am Controller bewegen&quot;,&quot;learnOn&quot;:&quot;Jetzt am Controller bewegen …&quot;,&quot;noMidi&quot;:&quot;Web MIDI wird von diesem Browser nicht unterstützt (Chrome, Edge oder Opera verwenden).&quot;,&quot;midiDen&quot;:&quot;MIDI-Zugriff wurde nicht erlaubt.&quot;,&quot;clear&quot;:&quot;Alle MIDI-Zuordnungen gelöscht&quot;,&quot;noMic&quot;:&quot;Kein Zugriff auf Mikrofon / Line-Eingang.&quot;,&quot;micOn&quot;:&quot;MIC → Bandecho (Kopfhörer benutzen!)&quot;,&quot;recSave&quot;:&quot;MP3 gespeichert&quot;,&quot;recWait&quot;:&quot;MP3 wird erstellt …&quot;,&quot;noRec&quot;:&quot;Aufnehmen wird von diesem Browser nicht unterstützt.&quot;,&quot;exit&quot;:&quot;Vollbild beenden&quot;,&quot;waves&quot;:{&quot;sine&quot;:&quot;SINE&quot;,&quot;sawtooth&quot;:&quot;SAW&quot;,&quot;triangle&quot;:&quot;TRIANGLE&quot;,&quot;square&quot;:&quot;SQUARE&quot;}}}">
+				<div class="ds-tape" role="group" aria-label="Bandecho – Vintage Tape Echo">
+			<img class="ds-bg skip-lazy no-lazyload" src="/plugin/assets/img/v121/tape-echo.webp" width="1536" height="1024" alt="Bandecho mit drehenden Tonbandspulen, drei Tonköpfen und VU-Meter" draggable="false" loading="eager" data-no-lazy="1" data-skip-lazy="1" decoding="async">
+
+							<span class="ds-reel" data-reel="0" style="left:5.0781%;top:2.4414%;width:32.2266%;height:48.3398%;--sy:0.9758;" aria-hidden="true"><img src="/plugin/assets/img/v121/reel-1.webp" alt="" draggable="false" loading="eager" data-no-lazy="1" data-skip-lazy="1"></span>
+							<span class="ds-reel" data-reel="1" style="left:62.6302%;top:2.6855%;width:31.9010%;height:47.8516%;--sy:0.9857;" aria-hidden="true"><img src="/plugin/assets/img/v121/reel-2.webp" alt="" draggable="false" loading="eager" data-no-lazy="1" data-skip-lazy="1"></span>
+			
+							<button type="button" class="ds-head" role="switch" aria-checked="true" data-head="0" data-learn="t_head1" aria-label="Tonkopf 1 ein/aus" style="left:39.3880%;top:52.1484%;width:7.4870%;height:7.2266%;"><span class="ds-head-led"></span></button>
+							<button type="button" class="ds-head" role="switch" aria-checked="true" data-head="1" data-learn="t_head2" aria-label="Tonkopf 2 ein/aus" style="left:47.0052%;top:52.1484%;width:6.2500%;height:7.2266%;"><span class="ds-head-led"></span></button>
+							<button type="button" class="ds-head" role="switch" aria-checked="true" data-head="2" data-learn="t_head3" aria-label="Tonkopf 3 ein/aus" style="left:53.3854%;top:52.1484%;width:7.4870%;height:7.2266%;"><span class="ds-head-led"></span></button>
+			
+			<svg class="ds-svg" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+				<defs><clipPath id="ds-clip-t-1"><rect x="629" y="374" width="284" height="114" rx="8"/></clipPath></defs>
+				<g clip-path="url(#ds-clip-t-1)"><g class="ds-needle ds-tneedle" style="transform-origin:781px 684px">
+					<line class="ds-needle-shadow" x1="784" y1="684" x2="784" y2="404"/><line class="ds-needle-line ds-tneedle-line" x1="781" y1="684" x2="781" y2="404"/></g></g>
+			</svg>
+
+							<div class="ds-knob ds-tknob ds-knob-t_input" data-id="t_input" data-learn="t_input" role="slider" tabindex="0" aria-label="Bandecho: Input (über 7 = Sättigung)" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" style="left:6.9987%;top:70.7031%;width:7.4219%;height:11.1328%;">
+					<span class="ds-cap" style="background-image:url('/plugin/assets/img/v121/knob-b.webp')"></span>
+				</div>
+							<div class="ds-knob ds-tknob ds-knob-t_time" data-id="t_time" data-learn="t_time" role="slider" tabindex="0" aria-label="Bandecho: Delay Time (50–600 ms)" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84" style="left:21.0612%;top:72.1191%;width:7.4219%;height:11.1328%;">
+					<span class="ds-cap" style="background-image:url('/plugin/assets/img/v121/knob-a.webp')"></span>
+				</div>
+							<div class="ds-knob ds-tknob ds-knob-t_fb" data-id="t_fb" data-learn="t_fb" role="slider" tabindex="0" aria-label="Bandecho: Feedback" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" style="left:34.7982%;top:71.5332%;width:7.4219%;height:11.1328%;">
+					<span class="ds-cap" style="background-image:url('/plugin/assets/img/v121/knob-b.webp')"></span>
+				</div>
+							<div class="ds-knob ds-tknob ds-knob-t_bass" data-id="t_bass" data-learn="t_bass" role="slider" tabindex="0" aria-label="Bandecho: Bass" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="left:46.6797%;top:71.5332%;width:7.1615%;height:10.7422%;">
+					<span class="ds-cap" style="background-image:url('/plugin/assets/img/v121/knob-c.webp')"></span>
+				</div>
+							<div class="ds-knob ds-tknob ds-knob-t_mid" data-id="t_mid" data-learn="t_mid" role="slider" tabindex="0" aria-label="Bandecho: Mitten" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="left:57.7799%;top:71.5332%;width:7.1615%;height:10.7422%;">
+					<span class="ds-cap" style="background-image:url('/plugin/assets/img/v121/knob-c.webp')"></span>
+				</div>
+							<div class="ds-knob ds-tknob ds-knob-t_treble" data-id="t_treble" data-learn="t_treble" role="slider" tabindex="0" aria-label="Bandecho: Höhen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="left:68.6198%;top:71.6309%;width:7.1615%;height:10.7422%;">
+					<span class="ds-cap" style="background-image:url('/plugin/assets/img/v121/knob-c.webp')"></span>
+				</div>
+							<div class="ds-knob ds-tknob ds-knob-t_level" data-id="t_level" data-learn="t_level" role="slider" tabindex="0" aria-label="Bandecho: Echo Level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="left:79.6549%;top:71.0449%;width:6.5104%;height:9.7656%;">
+					<span class="ds-cap" style="background-image:url('/plugin/assets/img/v121/knob-b.webp')"></span>
+				</div>
+			
+			<button type="button" class="ds-jack" data-jack="mic" data-learn="t_mic" role="switch" aria-checked="false" aria-label="MIC-Eingang ins Bandecho (Mikrofon)" style="left:6.9336%;top:84.4238%;width:3.9062%;height:5.8594%;"></button>
+			<button type="button" class="ds-jack" data-jack="line" data-learn="t_line" role="switch" aria-checked="false" aria-label="LINE-Eingang ins Bandecho (z. B. Mischpult, Plattenspieler)" style="left:11.9792%;top:84.3262%;width:3.9062%;height:5.8594%;"></button>
+
+			<span class="ds-lamp ds-tlamp" style="left:89.4206%;top:69.6777%;width:4.0365%;height:6.0547%;" aria-hidden="true"><img src="/plugin/assets/img/v121/lamp.webp" alt="" draggable="false" loading="eager" data-no-lazy="1" data-skip-lazy="1"></span>
+			<button type="button" class="ds-power" role="switch" aria-checked="true" data-learn="t_power" aria-label="Bandecho POWER ein/aus" style="left:88.8346%;top:76.5137%;width:5.2083%;height:11.7188%;">
+				<span class="ds-lever" style="left:7.5%;top:21.666666666667%;width:85%;height:56.666666666667%;background-image:var(--ds-timg);background-size:2258.8235% auto;background-position:93.3583% 84.6757%;"></span>
+			</button>
+
+			<span class="ds-readout ds-treadout" aria-live="polite"></span>
+		</div>
+
+		<div class="ds-rack" role="group" aria-label="Dub-Effekte, Aufnahme und MIDI">
+			<img class="ds-bg skip-lazy no-lazyload" src="/plugin/assets/img/v121/rack.webp" width="1536" height="250" alt="" draggable="false" loading="eager" data-no-lazy="1" data-skip-lazy="1" decoding="async">
+						<div class="ds-knob ds-tknob ds-knob-x_in" data-id="x_in" data-learn="x_in" role="slider" tabindex="0" aria-label="INPUT – Pegel von MIC/LINE ins Bandecho" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="left:8.1966%;top:25.8000%;width:7.0312%;height:43.2000%;">
+				<span class="ds-cap" style="background-image:url('/plugin/assets/img/v121/knob-in.webp')"></span>
+			</div>
+			<div class="ds-knob ds-tknob ds-knob-x_out" data-id="x_out" data-learn="x_out" role="slider" tabindex="0" aria-label="OUTPUT – Gesamtlautstärke" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" style="left:84.4010%;top:23.9200%;width:7.7214%;height:47.4400%;">
+				<span class="ds-cap" style="background-image:url('/plugin/assets/img/v121/knob-out.webp')"></span>
+			</div>
+							<button type="button" class="ds-rk ds-key ds-stop" data-learn="x_stop" aria-label="TAPE STOP – gedrückt halten: Band bremst ab (Taste B)" style="left:19.7721%;top:30.8000%;width:8.5938%;height:36.0000%;"><img src="/plugin/assets/img/v121/key-stop.webp" alt="" draggable="false" loading="eager" data-no-lazy="1" data-skip-lazy="1"><img class="ds-key-on" src="/plugin/assets/img/v121/key-stop-on.webp" alt="" draggable="false" loading="eager" data-no-lazy="1" data-skip-lazy="1"></button>
+							<button type="button" class="ds-rk ds-key ds-throw" data-learn="x_throw" aria-label="DUB THROW – gedrückt halten: alles ins Echo werfen (Taste E)" style="left:30.1432%;top:30.8000%;width:8.5938%;height:36.0000%;"><img src="/plugin/assets/img/v121/key-throw.webp" alt="" draggable="false" loading="eager" data-no-lazy="1" data-skip-lazy="1"><img class="ds-key-on" src="/plugin/assets/img/v121/key-throw-on.webp" alt="" draggable="false" loading="eager" data-no-lazy="1" data-skip-lazy="1"></button>
+							<button type="button" class="ds-rk ds-key ds-runaway" data-learn="x_runaway" aria-label="RUNAWAY – gedrückt halten: Echo schaukelt sich auf (Taste F)" style="left:40.5143%;top:30.8000%;width:8.5938%;height:36.0000%;"><img src="/plugin/assets/img/v121/key-run.webp" alt="" draggable="false" loading="eager" data-no-lazy="1" data-skip-lazy="1"><img class="ds-key-on" src="/plugin/assets/img/v121/key-run-on.webp" alt="" draggable="false" loading="eager" data-no-lazy="1" data-skip-lazy="1"></button>
+						<button type="button" class="ds-rk ds-lampbtn ds-tap" data-learn="x_tap" aria-label="TAP TEMPO – im Takt tippen (Taste T)" style="left:52.3242%;top:31.2000%;width:5.7292%;height:35.2000%;"><img src="/plugin/assets/img/v121/lamp.webp" alt="" draggable="false" loading="eager" data-no-lazy="1" data-skip-lazy="1"></button>
+			<button type="button" class="ds-rk ds-lampbtn ds-rec" data-learn="x_rec" aria-label="RECORD – Aufnahme starten/stoppen, wird als MP3 gespeichert (Taste R)" style="left:62.6953%;top:31.2000%;width:5.7292%;height:35.2000%;"><img src="/plugin/assets/img/v121/lamp.webp" alt="" draggable="false" loading="eager" data-no-lazy="1" data-skip-lazy="1"></button>
+			<button type="button" class="ds-rk ds-midi" aria-pressed="false" aria-label="MIDI LEARN ein/aus (Taste M)" style="left:73.0664%;top:31.2000%;width:5.7292%;height:35.2000%;"><img src="/plugin/assets/img/v121/jack.webp" alt="" draggable="false" loading="eager" data-no-lazy="1" data-skip-lazy="1"></button>
+			<span class="ds-led ds-rled ds-led-midi" style="left:79.3620%;top:29.2000%;width:0.9115%;height:5.6000%;" aria-hidden="true"></span>
+		</div>
+				<div class="ds-device" role="group" aria-label="Dub Sirene – Vintage DJ Siren Unit">
+			<img class="ds-bg skip-lazy no-lazyload" src="/plugin/assets/img/v121/dub-sirene.webp" width="1448" height="902" alt="Dub Sirene – Vintage DJ Siren Unit mit Federhall, Delay und Röhren" draggable="false" loading="eager" data-no-lazy="1" data-skip-lazy="1" decoding="async">
+
+			<span class="ds-glow ds-glow-spring" style="left:6.2155%;top:13.3038%;width:45.5801%;height:13.7472%;" aria-hidden="true"></span>
+
+			<svg class="ds-svg" viewBox="0 0 1448 902" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+				<defs>
+					<clipPath id="ds-clip-l-1"><rect x="75" y="301" width="242" height="115" rx="6"/></clipPath>
+					<clipPath id="ds-clip-r-1"><rect x="1135" y="301" width="241" height="115" rx="6"/></clipPath>
+					<filter id="ds-blur-1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+				</defs>
+				<g clip-path="url(#ds-clip-l-1)"><g class="ds-needle" data-vu="0" style="transform-origin:196.5px 529px">
+					<line class="ds-needle-shadow" x1="200.5" y1="529" x2="200.5" y2="336"/><line class="ds-needle-line" x1="196.5" y1="529" x2="196.5" y2="336"/></g></g>
+				<g clip-path="url(#ds-clip-r-1)"><g class="ds-needle" data-vu="1" style="transform-origin:1258.8px 522px">
+					<line class="ds-needle-shadow" x1="1262.8" y1="522" x2="1262.8" y2="336"/><line class="ds-needle-line" x1="1258.8" y1="522" x2="1258.8" y2="336"/></g></g>
+				<g class="ds-arc" style="transform-origin:722px 642px">
+					<circle class="ds-arc-glow" cx="722" cy="462" r="18" filter="url(#ds-blur-1)"/>
+					<circle class="ds-arc-dot" cx="722" cy="462" r="7"/>
+				</g>
+			</svg>
+
+							<div class="ds-knob ds-knob-in_input" data-id="in_input" data-learn="in_input" role="slider" tabindex="0" aria-label="Federhall-Einheit: Input" aria-valuemin="0" aria-valuemax="100" aria-valuenow="71" style="left:56.2155%;top:14.8559%;width:5.2486%;height:8.4257%;">
+					<span class="ds-cap" style="background-size:1905.2632% auto;background-position:59.3294% 16.2228%;"></span>
+				</div>
+							<div class="ds-knob ds-knob-in_dwell" data-id="in_dwell" data-learn="in_dwell" role="slider" tabindex="0" aria-label="Federhall-Einheit: Dwell" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" style="left:66.8508%;top:14.8559%;width:5.2486%;height:8.4257%;">
+					<span class="ds-cap" style="background-size:1905.2632% auto;background-position:70.5539% 16.2228%;"></span>
+				</div>
+							<div class="ds-knob ds-knob-in_tone" data-id="in_tone" data-learn="in_tone" role="slider" tabindex="0" aria-label="Federhall-Einheit: Tone" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="left:77.6243%;top:14.8559%;width:5.2486%;height:8.4257%;">
+					<span class="ds-cap" style="background-size:1905.2632% auto;background-position:81.9242% 16.2228%;"></span>
+				</div>
+							<div class="ds-knob ds-knob-in_mix" data-id="in_mix" data-learn="in_mix" role="slider" tabindex="0" aria-label="Federhall-Einheit: Mix" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" style="left:88.3287%;top:14.8559%;width:5.2486%;height:8.4257%;">
+					<span class="ds-cap" style="background-size:1905.2632% auto;background-position:93.2216% 16.2228%;"></span>
+				</div>
+							<div class="ds-knob ds-knob-pitch" data-id="pitch" data-learn="pitch" role="slider" tabindex="0" aria-label="Pitch (Halbtöne)" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="left:68.6464%;top:57.0953%;width:5.2486%;height:8.4257%;">
+					<span class="ds-cap" style="background-size:1905.2632% auto;background-position:72.4490% 62.3487%;"></span>
+				</div>
+							<div class="ds-knob ds-knob-depth" data-id="depth" data-learn="depth" role="slider" tabindex="0" aria-label="Mod Depth" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" style="left:81.0773%;top:57.0953%;width:5.2486%;height:8.4257%;">
+					<span class="ds-cap" style="background-size:1905.2632% auto;background-position:85.5685% 62.3487%;"></span>
+				</div>
+							<div class="ds-knob ds-knob-filter" data-id="filter" data-learn="filter" role="slider" tabindex="0" aria-label="Tone / Filter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" style="left:68.6464%;top:79.7118%;width:5.2486%;height:8.4257%;">
+					<span class="ds-cap" style="background-size:1905.2632% auto;background-position:72.4490% 87.0460%;"></span>
+				</div>
+							<div class="ds-knob ds-knob-volume" data-id="volume" data-learn="volume" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" style="left:81.0773%;top:79.7118%;width:5.2486%;height:8.4257%;">
+					<span class="ds-cap" style="background-size:1905.2632% auto;background-position:85.5685% 87.0460%;"></span>
+				</div>
+			
+			<div class="ds-wave" role="radiogroup" aria-label="Waveform">
+				<div class="ds-wave-knob" data-learn="wave" style="left:15.1243%;top:64.4124%;width:8.1492%;height:13.0820%;"><span class="ds-cap" style="background-size:1227.1186% auto;background-position:16.4662% 74.1071%;"></span></div>
+									<button type="button" class="ds-wave-spot" data-learn="wave" role="radio" aria-checked="false" data-wave="sine" data-angle="0" aria-label="Sinus – weiches Heulen" style="left:14.3646%;top:54.9889%;width:9.6685%;height:7.5388%;"></button>
+									<button type="button" class="ds-wave-spot" data-learn="wave" role="radio" aria-checked="false" data-wave="sawtooth" data-angle="90" aria-label="Sägezahn – aufsteigendes „Whoop“" style="left:22.6519%;top:67.6275%;width:7.1823%;height:6.6519%;"></button>
+									<button type="button" class="ds-wave-spot" data-learn="wave" role="radio" aria-checked="true" data-wave="triangle" data-angle="180" aria-label="Dreieck – klassisches Dub-Sirenen-Heulen" style="left:12.9834%;top:78.8248%;width:12.4309%;height:7.5388%;"></button>
+									<button type="button" class="ds-wave-spot" data-learn="wave" role="radio" aria-checked="false" data-wave="square" data-angle="270" aria-label="Rechteck – Zweiklang (Tatü-Tata)" style="left:5.9392%;top:67.6275%;width:10.2210%;height:6.6519%;"></button>
+							</div>
+
+			<button type="button" class="ds-speed" data-learn="speed" aria-label="SPEED: gedrückt halten = Sirene spielt und wird schneller; nach oben/unten ziehen = Grundtempo" style="left:43.7845%;top:59.2018%;width:12.1547%;height:19.5122%;">
+				<span class="ds-cap" style="background-size:822.7273% auto;background-position:49.8428% 73.5537%;"></span>
+				<span class="ds-speed-glow" aria-hidden="true"></span>
+			</button>
+
+			<button type="button" class="ds-toggle" data-learn="hold" role="switch" aria-checked="false" aria-label="Siren ON / HOLD" style="left:90.3315%;top:66.2971%;width:5.8011%;height:20.3991%;">
+				<span class="ds-lever" style="left:4.7619047619048%;top:34.782608695652%;width:90.47619047619%;height:41.304347826087%;background-size:1905.2632% auto;background-position:95.6268% 80.1453%;"></span>
+			</button>
+
+			<span class="ds-led ds-led-siren" style="left:92.0580%;top:57.2062%;width:2.3481%;height:3.7694%;" aria-hidden="true"></span>
+
+			<span class="ds-readout" aria-live="polite"></span>
+		</div>
+		<div class="ds-bar">
+							<p class="ds-help">LEERTASTE oder SPEED gedrückt halten = Sirene spielt und wird schneller. Schalter auf ON/HOLD = Dauerton. Drehknöpfe nach oben/unten ziehen, Doppelklick setzt zurück. Tonköpfe am Bandecho anklicken = an/aus. Tasten: 1–4 Wellenform, H Hold, B Tape Stop, E Dub Throw, F Runaway, T Tap, R Aufnahme (MP3), M MIDI Learn.</p>
+										<button type="button" class="ds-btn ds-midi-clear" hidden>MIDI-Zuordnungen löschen</button>
+										<button type="button" class="ds-btn ds-full">Vollbild</button>
+					</div>
+		<noscript><p class="ds-help">Für die Dub Sirene wird JavaScript benötigt.</p></noscript>
+	</div><script src="/boot.js"></script><script src="/plugin/assets/js/dub-sirene.js"></script><script src="/presets.js"></script><script src="/studio.js"></script></body></html>
