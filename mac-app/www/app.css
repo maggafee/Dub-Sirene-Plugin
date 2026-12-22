@@ -12,9 +12,11 @@ html, body { margin: 0; height: 100%; background: #0d0a08; overflow: hidden; -we
 .dub-sirene.is-full.is-app.has-tape .ds-device { width: min(100%, calc((100vh - var(--top) - var(--panel) - 16px) / 1.4524)); }
 @media (min-aspect-ratio: 5/4) {
 	.dub-sirene.is-full.is-app.has-tape { align-content: center; }
+	/* Sirene genau so hoch wie Bandecho + Effekt-Leiste: (1024+250)/1536 = .8294, Sirene 902/1448 = .6229 → Breite × 1.3315 */
+	.dub-sirene.is-full.is-app.has-tape { --w: min(calc((100vw - 40px) / 2.3315), calc((100vh - var(--top) - var(--panel) - 18px) / .8294)); }
 	.dub-sirene.is-full.is-app.has-tape .ds-tape,
-	.dub-sirene.is-full.is-app.has-tape .ds-rack,
-	.dub-sirene.is-full.is-app.has-tape .ds-device { width: min(calc((100vw - 40px) / 2), calc((100vh - var(--top) - var(--panel) - 18px) / .8294)); }
+	.dub-sirene.is-full.is-app.has-tape .ds-rack { width: var(--w); }
+	.dub-sirene.is-full.is-app.has-tape .ds-device { width: calc(var(--w) * 1.3315); align-self: start; }
 }
 
 /* ---------- Kopfleiste ---------- */
