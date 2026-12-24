@@ -95,6 +95,8 @@
 		return '<button type="button" class="st-pad" data-st="pad' + ( i + 1 ) + '" data-learn="pad' + ( i + 1 ) + '" data-pad="' + i + '" aria-label="Sample-Pad ' + ( i + 1 ) + '" title="Klick = abspielen · Rechtsklick oder Datei hierher ziehen = eigener Sound"><span class="st-pad-n">' + p.name + '</span><span class="st-pad-k">' + p.key.toUpperCase() + '</span></button>';
 	} ).join( '' );
 	panel.innerHTML =
+		'<nav class="st-vtabs"><button type="button" data-page="studio" class="is-on" title="Studio: Track, Live In, Pads, Looper, Reglerfahrten (Taste Q wechselt)">STUDIO</button><button type="button" data-page="mix" title="Dub-Mischpult, Riddim-Maschine und Effekte (Taste Q wechselt)">DUB MIX</button></nav>' +
+		'<div class="st-page" data-page="studio">' +
 		'<section class="st-sec st-track"><h3>TRACK <small class="st-trname">Riddim hierher ziehen oder LADEN</small></h3>' +
 			'<div class="st-wave"><canvas width="560" height="64"></canvas><span class="st-trtime">0:00 / 0:00</span></div>' +
 			'<div class="st-row">' +
@@ -123,7 +125,8 @@
 		'<section class="st-sec st-auto"><h3>REGLERFAHRTEN <small class="st-austate">leer</small></h3>' +
 			'<div class="st-bar"><i></i></div>' +
 			'<div class="st-row">' + btn( 'au_rec', 'REC', 'Reglerfahrten aufnehmen (Taste U)', 'st-red' ) + btn( 'au_play', 'PLAY', 'Reglerfahrten abspielen (Taste Z)' ) + '</div>' +
-			'<div class="st-row">' + btn( 'au_loop', 'LOOP', 'Reglerfahrten in Schleife abspielen' ) + btn( 'au_clear', 'CLEAR', 'Reglerfahrten löschen' ) + '</div></section>';
+			'<div class="st-row">' + btn( 'au_loop', 'LOOP', 'Reglerfahrten in Schleife abspielen' ) + btn( 'au_clear', 'CLEAR', 'Reglerfahrten löschen' ) + '</div></section></div>' +
+		'<div class="st-page" data-page="mix" hidden></div>';
 
 	var drop = document.createElement( 'div' );
 	drop.className = 'st-drop';
@@ -221,6 +224,12 @@
 	}
 	function bindKnob( o, el ) {
 		dragKnob( el, function () { return o.val; }, function ( v ) { setVal( o.id, v ); }, function () { return o.def; } );
+	}
+	function attach( el ) {
+		var o = C[ el.getAttribute( 'data-st' ) ];
+		if ( ! o || o.els.indexOf( el ) > -1 ) { return; }
+		o.els.push( el );
+		if ( o.type === 'knob' ) { bindKnob( o, el ); paint( o.id ); } else { bindBtn( o, el ); }
 	}
 	function bindBtn( o, el ) {
 		if ( o.type === 'momentary' || o.type === 'pad' ) {
@@ -437,12 +446,21 @@
 	};
 	$( '.st-mic' ).addEventListener( 'click', function () { S.setInput( 'mic', S.inputKind !== 'mic' ); } );
 	$( '.st-line' ).addEventListener( 'click', function () { S.setInput( 'line', S.inputKind !== 'line' ); } );
-	var proxy = $( '.st-proxy' );
-	function paintProxy() {
-		var v = S.val.x_in === undefined ? 0.5 : S.val.x_in;
-		proxy.querySelector( '.st-cap' ).style.setProperty( '--a', ( -135 + 270 * v ).toFixed( 1 ) + 'deg' );
+	// Spiegel-Drehknöpfe für Regler des Geräts (data-proxy = id im Gerät)
+	function paintProxy( id ) {
+		$$( '[data-proxy]', root ).forEach( function ( el ) {
+			var k = el.getAttribute( 'data-proxy' );
+			if ( id && k !== id ) { return; }
+			var v = S.val[ k ] === undefined ? 0.5 : S.val[ k ];
+			var cap = el.querySelector( '.st-cap' );
+			if ( cap ) { cap.style.setProperty( '--a', ( -135 + 270 * v ).toFixed( 1 ) + 'deg' ); }
+		} );
 	}
-	dragKnob( proxy, function () { return S.val.x_in; }, function ( v ) { S.ensure(); S.setKnob( 'x_in', v ); }, function () { return S.knobs.x_in.def; } );
+	function bindProxy( el ) {
+		var k = el.getAttribute( 'data-proxy' );
+		dragKnob( el, function () { return S.val[ k ]; }, function ( v ) { S.ensure(); S.setKnob( k, v ); }, function () { return S.knobs[ k ].def; } );
+	}
+	$$( '.st-proxy', root ).forEach( bindProxy );
 	reg( 'live_mon', { name: 'LIVE MONITOR', type: 'knob', def: 0, group: 'Live-Eingang', apply: function () { liveSync(); } } );
 	function fillInputs() {
 		if ( ! navigator.mediaDevices || ! navigator.mediaDevices.enumerateDevices ) { return Promise.resolve( [] ); }
@@ -791,6 +809,7 @@
 		choose: function ( i ) { var cur = 0; TT.forEach( function ( t, k ) { if ( t[ 0 ] === S.cfg.tapeType ) { cur = k; } } ); setTape( TT[ i === undefined ? ( cur + 1 ) % TT.length : i ][ 0 ] ); dirty(); } } );
 
 	var CLK = { ticks: [], n: 0, last: 0, bpm: 0, beat: 0 };
+	var START_HOOKS = [];
 	function onClock( d, ev ) {
 		var st = d[ 0 ], now = ( ev && ev.timeStamp ) || performance.now();
 		if ( st === 0xf8 ) {
@@ -816,6 +835,7 @@
 				S.beat0 = performance.now();
 				if ( LP.info.state === 'play' || LP.info.state === 'dub' ) { lpSend( { cmd: 'sync' } ); }
 				if ( AU.playing ) { AU.restart(); }
+				START_HOOKS.forEach( function ( fn ) { fn(); } );
 				say( 'MIDI START' );
 			}
 		}
@@ -1046,7 +1066,7 @@
 		S[ name ] = function () {
 			var r = orig.apply( S, arguments ), a = Array.prototype.slice.call( arguments );
 			var silent = ( name === 'setKnob' && a[ 2 ] ) || ( ( name === 'setWave' || name === 'setSpeed' ) && a[ 1 ] );
-			if ( name === 'setKnob' && a[ 0 ] === 'x_in' ) { paintProxy(); }
+			if ( name === 'setKnob' ) { paintProxy( a[ 0 ] ); }
 			if ( ! silent ) {
 				AU.record( name, name === 'setKnob' ? [ a[ 0 ], S.val[ a[ 0 ] ] ] : a.slice( 0, 2 ) );
 				if ( name !== 'setPressed' && name !== 'setBrake' && name !== 'setThrow' && name !== 'setRunaway' ) { dirty(); }
@@ -1083,7 +1103,7 @@
 	learnObs.observe( root, { attributes: true, attributeFilter: [ 'class' ] } );
 
 	// Drag & Drop: Audiodatei aufs Fenster = Track, auf ein Pad = eigener Pad-Sound
-	var dragN = 0;
+	var dragN = 0, DROP_HOOKS = [];
 	window.addEventListener( 'dragenter', function ( e ) { if ( e.dataTransfer && Array.prototype.indexOf.call( e.dataTransfer.types, 'Files' ) > -1 ) { dragN++; root.classList.add( 'is-drag' ); } } );
 	window.addEventListener( 'dragleave', function () { dragN = Math.max( 0, dragN - 1 ); if ( ! dragN ) { root.classList.remove( 'is-drag' ); } } );
 	window.addEventListener( 'dragover', function ( e ) {
@@ -1095,6 +1115,7 @@
 		$$( '.st-pad' ).forEach( function ( p ) { p.classList.remove( 'is-target' ); } );
 		var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[ 0 ];
 		if ( ! f ) { return; }
+		for ( var h = 0; h < DROP_HOOKS.length; h++ ) { if ( DROP_HOOKS[ h ]( e, f ) ) { return; } }
 		var pad = e.target.closest && e.target.closest( '.st-pad' );
 		if ( pad ) { padAssign( +pad.getAttribute( 'data-pad' ), f ); } else { trLoad( f ); }
 	} );
@@ -1102,6 +1123,7 @@
 	/* =====================================================================
 	 * Tastatur (zusätzlich zu den Tasten des Geräts)
 	 * ===================================================================== */
+	var KEYMAP = { x: 'tr_play', o: 'lp_rec', i: 'lp_play', u: 'au_rec', z: 'au_play', y: 'au_play', ',': 'p_prev', '.': 'p_next' };
 	function typing( el ) { return el && ( el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test( el.tagName ) ); }
 	document.addEventListener( 'keydown', function ( e ) {
 		if ( e.metaKey || e.ctrlKey || e.altKey || typing( e.target ) || $( '.st-modal' ) ) { return; }
@@ -1109,7 +1131,7 @@
 		var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
 		if ( e.repeat ) { return; }
 		for ( var i = 0; i < PADS.length; i++ ) { if ( PADS[ i ].key === k ) { e.preventDefault(); if ( S.learning ) { S.selectLearn( 'pad' + ( i + 1 ) ); } else { padHit( i, 1 ); } return; } }
-		var map = { x: 'tr_play', o: 'lp_rec', i: 'lp_play', u: 'au_rec', z: 'au_play', y: 'au_play', ',': 'p_prev', '.': 'p_next' };
+		var map = KEYMAP;
 		if ( map[ k ] ) { e.preventDefault(); if ( S.learning ) { S.selectLearn( map[ k ] ); } else { C[ map[ k ] ].press( true ); } }
 	}, true );
 
@@ -1158,6 +1180,10 @@
 			'<li><b>Looper:</b> <b>O</b> = Aufnahme → Wiedergabe → Overdub, <b>I</b> = Play/Stop. SYNC rundet auf ganze Schläge.</li>' +
 			'<li><b>Reglerfahrten:</b> <b>U</b> = Aufnahme, <b>Z</b> = Abspielen. REC während PLAY = Bewegungen dazu aufnehmen.</li>' +
 			'<li><b>Live In:</b> MIC (nur ins Echo) oder LINE (trocken + Echo), Gerät oben wählen. Kopfhörer benutzen!</li></ul>' +
+			'<h3>Dub Mix (Version 2.1)</h3><ul><li><b>Q</b> wechselt zwischen STUDIO und DUB MIX · <b>N</b> Mix Play/Stop</li>' +
+			'<li>Stems (Drums, Bass …) per Klick oder Ziehen laden, sonst spielt die <b>Riddim-Maschine</b> (One Drop, Rockers, Steppers). <b>5–0</b> = Kanal stumm, THROW halten = Kanal ins Echo.</li>' +
+			'<li><b>C</b> Federhall anstoßen · Big-Knob-Hochpass und Phaser wirken auf den Mix (oder alles)</li>' +
+			'<li><b>V</b> Soundsystem-Ansicht (Vollbild, <b>Esc</b> zurück) · HANDY oben = Fernbedienung per QR-Code im WLAN</li></ul>' +
 			'<h3>MIDI</h3><ul><li><b>M</b> oder MIDI LEARN: Element anklicken, dann am Controller bewegen. <b>Entf</b> löscht, <b>Esc</b> beendet.</li>' +
 			'<li>Jeder Regler, Knopf, Schalter, jedes Pad, Looper und Presets sind belegbar – Übersicht unter ⚙ → MIDI.</li>' +
 			'<li>MIDI-Clock: Echo und (wenn SYNC) Sirene folgen dem Tempo, START setzt Looper und Reglerfahrten auf Takt 1.</li></ul></div></div>' );
@@ -1173,7 +1199,7 @@
 	function mapGroups() {
 		var g = GROUPS.slice(), by = {};
 		Object.keys( C ).forEach( function ( id ) { var gr = C[ id ].group || 'Weitere'; ( by[ gr ] = by[ gr ] || [] ).push( id ); } );
-		[ 'Presets', 'Tempo & Sync', 'Track', 'Live-Eingang', 'Sample-Pads', 'Dub-Looper', 'Reglerfahrten' ].forEach( function ( k ) { if ( by[ k ] ) { g.push( [ k, by[ k ] ] ); } } );
+		[ 'Presets', 'Tempo & Sync', 'Track', 'Live-Eingang', 'Sample-Pads', 'Dub-Looper', 'Reglerfahrten', 'Dub-Mischpult', 'Riddim-Maschine', 'Effekte', 'Ansicht' ].forEach( function ( k ) { if ( by[ k ] ) { g.push( [ k, by[ k ] ] ); } } );
 		return g;
 	}
 	var NAMES = {
@@ -1421,6 +1447,14 @@
 		loadTrack: function () { pickFile( 'audio/*' ).then( trLoad ); },
 		nextPreset: function () { selectPreset( curPreset + 1 ); }, prevPreset: function () { selectPreset( curPreset < 0 ? 0 : curPreset - 1 ); },
 		learn: function () { S.setLearn( ! S.learning ); },
-		graph: function () { return G; }, state: getState, presets: allPresets, selectPreset: selectPreset, pad: padHit, C: C, AU: AU, LP: LP, TR: TR, setTempo: setTempo, onClock: onClock
+		graph: function () { return G; }, state: getState, presets: allPresets, selectPreset: selectPreset, pad: padHit, C: C, AU: AU, LP: LP, TR: TR, setTempo: setTempo, onClock: onClock,
+		presetName: function () { var p = allPresets()[ curPreset ]; return p ? p.name : ''; }
+	};
+	// Für die Erweiterungen der App (mixer.js)
+	window.DubStudio._ = {
+		S: S, SET: SET, APP: APP, C: C, AU: AU, LP: LP, TR: TR, CLK: CLK, KEYMAP: KEYMAP, EXT_KNOBS: EXT_KNOBS, START_HOOKS: START_HOOKS, DROP_HOOKS: DROP_HOOKS,
+		reg: reg, setVal: setVal, lit: lit, paint: paint, attach: attach, bindProxy: bindProxy, paintProxy: paintProxy, dragKnob: dragKnob,
+		knob: knob, btn: btn, esc: esc, $: $, $$: $$, say: say, toast: toast, pickFile: pickFile, modal: modal, dirty: dirty, fmtTime: fmtTime,
+		graph: function () { return G; }, ctx: function () { return ctx; }, noiseBuf: noiseBuf, curve: curve, load: load, store: store, LKEY: LKEY
 	};
 } )();

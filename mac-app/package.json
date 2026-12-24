@@ -1,9 +1,12 @@
 {
   "name": "dub-sirene",
   "productName": "Dub Sirene",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Vintage Dub Siren Studio: Tape Echo, Spring Reverb, Presets, Pads, Looper, MIDI Learn",
   "author": "GeyserHaus e.V.",
   "main": "main.js",
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
 }
